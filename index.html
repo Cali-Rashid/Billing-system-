@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Billing System</title>
-  <!-- APP: Student Billing System · v1.0 · Level 1 · 2026-11-29 · changelog at the end of this file -->
+  <title>University of Hargaisa · Student Billing</title>
+  <!-- APP: University of Hargaisa · v1.1 · Level 1 · 2026-11-29 · changelog at the end of this file -->
   <style>
     /* THEME – white background, dark blue primary/surfaces, dark cyan highlighted text */
     :root {
@@ -783,13 +783,13 @@
 
   // CONFIG – app name, version, currency, locale, roles, enums, nav items
   const CONFIG = {
-    appName: "Student Billing System",
-    shortName: "EduBill",
-    version: "v1.0",
+    appName: "University of Hargaisa",
+    shortName: "UOH Billing",
+    version: "v1.1",
     level: 1,
     levelLabel: "Level 1 · Prototype",
     storagePrefix: "edubill:",
-    schemaVersion: 1,
+    schemaVersion: 2,
     currency: "USD",
     locale: navigator.language || "en-US",
     pageSize: 8,
@@ -1193,11 +1193,11 @@
     };
 
     const students = [
-      { id: "stu-1", studentCode: "STU-2026-01", name: "Maya Patel", email: "maya.patel@demo.edu", program: "B.Sc. Computer Science", createdAt: isoTimestampOffset(-120), updatedAt: isoTimestampOffset(-120) },
-      { id: "stu-2", studentCode: "STU-2026-02", name: "Liam O'Connor", email: "liam.oconnor@demo.edu", program: "B.A. Economics", createdAt: isoTimestampOffset(-115), updatedAt: isoTimestampOffset(-115) },
-      { id: "stu-3", studentCode: "STU-2026-03", name: "Sofia Chen", email: "sofia.chen@demo.edu", program: "B.Eng. Mechanical", createdAt: isoTimestampOffset(-110), updatedAt: isoTimestampOffset(-110) },
-      { id: "stu-4", studentCode: "STU-2026-04", name: "Noah Kim", email: "noah.kim@demo.edu", program: "B.Sc. Nursing", createdAt: isoTimestampOffset(-95), updatedAt: isoTimestampOffset(-95) },
-      { id: "stu-5", studentCode: "STU-2026-05", name: "Zara Al-Mansoor", email: "zara.mansoor@demo.edu", program: "B.Sc. Architecture", createdAt: isoTimestampOffset(-90), updatedAt: isoTimestampOffset(-90) }
+      { id: "stu-1", studentCode: "STU-2026-01", name: "Ali Rashid", email: "ali.rashid@hargaisa.edu", program: "B.Sc. Computer Science", createdAt: isoTimestampOffset(-120), updatedAt: isoTimestampOffset(-120) },
+      { id: "stu-2", studentCode: "STU-2026-02", name: "Guuleed Maxamuud", email: "guuleed.maxamuud@hargaisa.edu", program: "B.A. Economics", createdAt: isoTimestampOffset(-115), updatedAt: isoTimestampOffset(-115) },
+      { id: "stu-3", studentCode: "STU-2026-03", name: "Fahad Ali", email: "fahad.ali@hargaisa.edu", program: "B.Eng. Mechanical", createdAt: isoTimestampOffset(-110), updatedAt: isoTimestampOffset(-110) },
+      { id: "stu-4", studentCode: "STU-2026-04", name: "Maxamed Mowleed", email: "maxamed.mowleed@hargaisa.edu", program: "B.Sc. Nursing", createdAt: isoTimestampOffset(-95), updatedAt: isoTimestampOffset(-95) },
+      { id: "stu-5", studentCode: "STU-2026-05", name: "Khalid Sulub", email: "khalid.sulub@hargaisa.edu", program: "B.Sc. Architecture", createdAt: isoTimestampOffset(-90), updatedAt: isoTimestampOffset(-90) }
     ];
 
     const bills = [
@@ -1230,7 +1230,7 @@
       students,
       bills,
       payments,
-      settings: { theme: "light", schoolName: "Northbridge Academy" }
+      settings: { theme: "light", schoolName: "University of Hargaisa" }
     };
   }
 
@@ -1246,7 +1246,28 @@
       if (!Array.isArray(data.students)) data.students = [];
       if (!Array.isArray(data.bills)) data.bills = [];
       if (!Array.isArray(data.payments)) data.payments = [];
-      if (!data.settings) data.settings = { theme: "light", schoolName: "Northbridge Academy" };
+      if (!data.settings) data.settings = { theme: "light", schoolName: "University of Hargaisa" };
+
+      if (data.schemaVersion < 2) {
+        if (!data.settings.schoolName || data.settings.schoolName === "Northbridge Academy") {
+          data.settings.schoolName = "University of Hargaisa";
+        }
+        const v1ToV2Students = {
+          "stu-1": { old: "Maya Patel", name: "Ali Rashid", email: "ali.rashid@hargaisa.edu" },
+          "stu-2": { old: "Liam O'Connor", name: "Guuleed Maxamuud", email: "guuleed.maxamuud@hargaisa.edu" },
+          "stu-3": { old: "Sofia Chen", name: "Fahad Ali", email: "fahad.ali@hargaisa.edu" },
+          "stu-4": { old: "Noah Kim", name: "Maxamed Mowleed", email: "maxamed.mowleed@hargaisa.edu" },
+          "stu-5": { old: "Zara Al-Mansoor", name: "Khalid Sulub", email: "khalid.sulub@hargaisa.edu" }
+        };
+        data.students = data.students.map(s => {
+          const map = v1ToV2Students[s.id];
+          if (map && s.name === map.old) {
+            return { ...s, name: map.name, email: map.email, updatedAt: new Date().toISOString() };
+          }
+          return s;
+        });
+        data.schemaVersion = 2;
+      }
       return data;
     }
 
@@ -1258,7 +1279,10 @@
           writeRaw(seeded);
           return seeded;
         }
-        return migrate(JSON.parse(text));
+        const parsed = JSON.parse(text);
+        const migrated = migrate(parsed);
+        if (parsed?.schemaVersion !== migrated.schemaVersion) writeRaw(migrated);
+        return migrated;
       } catch (err) {
         if (!memoryFallback) memoryFallback = createSeedData();
         return memoryFallback;
@@ -1385,7 +1409,7 @@
         db.settings = {
           ...db.settings,
           ...patch,
-          schoolName: String(patch?.schoolName ?? db.settings.schoolName ?? "Northbridge Academy").trim().slice(0, 80) || "Northbridge Academy"
+          schoolName: String(patch?.schoolName ?? db.settings.schoolName ?? "University of Hargaisa").trim().slice(0, 80) || "University of Hargaisa"
         };
         const saved = writeRaw(db);
         if (!saved.ok) return { ok: false, error: saved.error };
@@ -2013,7 +2037,7 @@
             <form data-action="save-settings" class="form-grid">
               <div class="field full">
                 <label for="setting-school">Institution Name</label>
-                <input id="setting-school" name="schoolName" class="input" value="${settings.schoolName || "Northbridge Academy"}">
+                <input id="setting-school" name="schoolName" class="input" value="${settings.schoolName || "University of Hargaisa"}">
               </div>
               <div class="field full">
                 <label>Theme Mode</label>
@@ -2214,7 +2238,7 @@
       };
       const screenHtml = await (viewMap[route.name] || VIEWS.renderDashboard)({ db, route });
       const activeNav = CONFIG.navItems.filter(n => n.roles.includes(SESSION.role));
-      const schoolName = db.settings?.schoolName || "Northbridge Academy";
+      const schoolName = db.settings?.schoolName || "University of Hargaisa";
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const currentStudent = db.students.find(s => s.id === SESSION.studentId);
 
@@ -2223,7 +2247,7 @@
           <div class="sidebar-backdrop" data-action="close-mobile-nav"></div>
           <aside class="sidebar" aria-label="Main navigation">
             <div class="sidebar-brand">
-              <div class="brand-mark">EB</div>
+              <div class="brand-mark">UH</div>
               <div class="brand-text">
                 <span class="brand-title">${schoolName}</span>
                 <span class="brand-sub">${CONFIG.shortName} · ${CONFIG.version}</span>
@@ -2659,6 +2683,6 @@
 
   APP.init();
   </script>
-  <!-- CHANGELOG: v1.0 – Initial Prototype release: Student Billing System with Admin/Student role switcher, Done vs Pending Payment tracking, KPI dashboard, SVG charts, CRUD, and built-in self-tests -->
+  <!-- CHANGELOG: v1.1 – Renamed institution to University of Hargaisa and updated seeded students (Ali Rashid, Guuleed Maxamuud, Fahad Ali, Maxamed Mowleed, Khalid Sulub) with schemaVersion 2 migration | v1.0 – Initial Prototype release -->
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Student Billing System (`EduBill`)
+# University of Hargaisa — Student Billing System (`UOH Billing`)
 
 A single-file web application (`index.html`) for managing student fee bills and tracking whether each payment is **Done (Paid)** or **Pending Payment**.
 

@@ -1,5 +1,5 @@
-# Student Billing System
-- Version: v1.0 · Level: 1 Prototype · Updated: 2026-11-29
+# University of Hargaisa — Student Billing System
+- Version: v1.1 · Level: 1 Prototype · Updated: 2026-11-29
 - File: index.html · Working style: Pair · Git: local Git
 
 ## Idea and users
@@ -69,6 +69,7 @@ A single-file Student Billing System where an Admin/Bursar creates and manages s
 ## Versions
 | Version | Date | Changes |
 | ------- | ---- | ------- |
+| v1.1 | 2026-11-29 | Renamed institution to University of Hargaisa and updated seeded students (Ali Rashid, Guuleed Maxamuud, Fahad Ali, Maxamed Mowleed, Khalid Sulub) |
 | v1.0 | 2026-11-29 | Initial brief and Version 1 scope |
 
 ## Feedback and open questions
