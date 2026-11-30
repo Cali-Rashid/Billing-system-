@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>University of Hargaisa · Student Billing</title>
-  <!-- APP: University of Hargaisa · v1.1 · Level 1 · 2026-11-29 · changelog at the end of this file -->
+  <!-- APP: University of Hargaisa · v1.2 · Level 1 · 2026-11-30 · changelog at the end of this file -->
   <style>
     /* THEME – white background, dark blue primary/surfaces, dark cyan highlighted text */
     :root {
@@ -771,6 +771,61 @@
       gap: 10px;
     }
     .test-row:last-child { border-bottom: 0; }
+
+    /* PRINT – receipt / invoice print styles (F11) */
+    @media print {
+      /* Hide everything except the receipt area */
+      .shell > .sidebar,
+      .topbar,
+      .page-actions,
+      .btn,
+      .topbar-right,
+      #toast-root,
+      #modal-root {
+        display: none !important;
+      }
+      /* Collapse the grid so receipt fills the page */
+      .shell { display: block !important; }
+      .main-area { display: block !important; }
+      .content { padding: 0 !important; max-width: 100% !important; gap: 12px !important; }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12px;
+      }
+      .card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      /* Receipt header */
+      .print-receipt-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #0f2744;
+        margin-bottom: 16px;
+      }
+      .print-receipt-header h1 { font-size: 22px; color: #0f2744; }
+      .print-receipt-header .receipt-meta { text-align: right; font-size: 11px; color: #475e7b; }
+      /* Badges print as plain text */
+      .badge {
+        border: 1px solid currentColor !important;
+        border-radius: 4px !important;
+        background: transparent !important;
+        color: inherit !important;
+      }
+      a { color: #0f2744 !important; text-decoration: none !important; }
+      /* Only show the detail-grid on bill detail pages */
+      .detail-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+      /* Page margins */
+      @page { margin: 20mm 16mm; }
+      .print-only { display: block !important; }
+      .no-print { display: none !important; }
+    }
+    /* Hidden on screen, visible in print */
+    .print-only { display: none; }
   </style>
 </head>
 <body>
@@ -785,7 +840,7 @@
   const CONFIG = {
     appName: "University of Hargaisa",
     shortName: "UOH Billing",
-    version: "v1.1",
+    version: "v1.2",
     level: 1,
     levelLabel: "Level 1 · Prototype",
     storagePrefix: "edubill:",
@@ -901,6 +956,47 @@
     if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return NaN;
     const [whole, frac = ""] = cleaned.split(".");
     return Number(whole) * 100 + Number(frac.padEnd(2, "0"));
+  }
+
+  // F12 – CSV export utility
+  function exportCsv(filename, headers, rows) {
+    const csvCell = (val) => {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return /[,"\n\r]/.test(s) ? `"${s}"` : s;
+    };
+    const lines = [headers.map(csvCell).join(",")];
+    for (const row of rows) lines.push(row.map(csvCell).join(","));
+    const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function exportBillsCsv(bills, studentsById, payments) {
+    const payByBill = Object.fromEntries(payments.map(p => [p.billId, p]));
+    const today = new Date().toISOString().slice(0, 10);
+    const headers = ["Bill #", "Student Name", "Student ID", "Program", "Title", "Category",
+                     "Amount (USD)", "Due Date", "Status", "Payment Method", "Reference #", "Paid At"];
+    const rows = bills.map(b => {
+      const st = studentsById[b.studentId] || {};
+      const pay = payByBill[b.id] || {};
+      const eff = SERVICE.effectiveStatus(b, today);
+      return [
+        b.billNumber, st.name || "Unknown", st.studentCode || "—", st.program || "—",
+        b.title, b.category,
+        (b.amountCents / 100).toFixed(2),
+        b.dueDate, eff,
+        pay.method || "—", pay.reference || "—",
+        pay.paidAt ? formatDateTime(pay.paidAt) : "—"
+      ];
+    });
+    const date = new Date().toISOString().slice(0, 10);
+    exportCsv(`UOH-Bills-${date}.csv`, headers, rows);
   }
 
   function iconSvg(name) {
@@ -1813,6 +1909,7 @@
             ${SESSION.can(SESSION.role, "create_bill")
               ? html`<button type="button" class="btn btn-primary" data-action="open-bill-modal">${iconSvg("plus")} New Bill</button>`
               : raw("")}
+            <button type="button" class="btn" data-action="export-bills-csv" title="Download all visible bills as CSV">Export CSV</button>
           </div>
         </div>
 
@@ -1892,7 +1989,19 @@
       const isPaid = eff === "paid";
 
       return html`
-        <div class="page-header">
+        <!-- Print-only receipt header (hidden on screen, shown via @media print) -->
+        <div class="print-only print-receipt-header">
+          <div>
+            <div style="font-weight:800; font-size:20px; color:#0f2744;">${CONFIG.appName}</div>
+            <div style="font-size:11px; color:#475e7b;">Official Payment Receipt</div>
+          </div>
+          <div class="receipt-meta">
+            <div>Bill: ${bill.billNumber}</div>
+            <div>Printed: ${formatDate(new Date().toISOString())}</div>
+          </div>
+        </div>
+
+        <div class="page-header no-print">
           <div class="page-header-text">
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <h1 class="mono">${bill.billNumber}</h1>
@@ -1905,6 +2014,7 @@
             ${!isPaid && (SESSION.can(SESSION.role, "record_payment") || SESSION.can(SESSION.role, "pay_own_bill", { bill }))
               ? html`<button type="button" class="btn btn-highlight" data-action="open-pay-modal" data-id="${bill.id}">${SESSION.role === "student" ? "Pay Now (Demo)" : "Record Payment"}</button>`
               : raw("")}
+            ${isPaid ? html`<button type="button" class="btn" data-action="print-receipt">Print Receipt</button>` : raw("")}
             ${SESSION.can(SESSION.role, "edit_bill")
               ? html`<button type="button" class="btn" data-action="open-bill-modal" data-id="${bill.id}">Edit</button>`
               : raw("")}
@@ -2621,6 +2731,23 @@
           location.hash = "#/dashboard";
           await render();
           UI.toast("Switched to Student view.", "info");
+        } else if (action === "print-receipt") {
+          // F11 — trigger browser print dialog for the receipt
+          window.print();
+        } else if (action === "export-bills-csv") {
+          // F12 — export currently-visible bills to CSV
+          const snap = await STORE.getSnapshot();
+          if (!snap.ok) { UI.toast("Could not load data for export.", "error"); return; }
+          const db = snap.data;
+          const studentsById = Object.fromEntries(db.students.map(s => [s.id, s]));
+          const scoped = SERVICE.scopeBillsForSession(db.bills, SESSION);
+          const q = lastRoute?.query || {};
+          const filtered = SERVICE.filterAndSortBills(scoped, studentsById, {
+            q: q.q || "", status: q.status || "all", category: q.category || "all",
+            sort: q.sort || "dueDate", dir: q.dir || "desc"
+          });
+          exportBillsCsv(filtered, studentsById, db.payments);
+          UI.toast(`Exported ${filtered.length} bills to CSV.`, "success");
         }
       });
 
@@ -2683,6 +2810,6 @@
 
   APP.init();
   </script>
-  <!-- CHANGELOG: v1.1 – Renamed institution to University of Hargaisa and updated seeded students (Ali Rashid, Guuleed Maxamuud, Fahad Ali, Maxamed Mowleed, Khalid Sulub) with schemaVersion 2 migration | v1.0 – Initial Prototype release -->
+  <!-- CHANGELOG: v1.2 – F11 Print receipt styles (@media print, Print Receipt button on paid bills) | F12 CSV export of all visible bills with payments (Export CSV on Bills page) | v1.1 – Renamed to University of Hargaisa, updated student roster | v1.0 – Initial Prototype -->
 </body>
 </html>

@@ -1,5 +1,5 @@
 # University of Hargaisa — Student Billing System
-- Version: v1.1 · Level: 1 Prototype · Updated: 2026-11-29
+- Version: v1.2 · Level: 1 Prototype · Updated: 2026-11-30
 - File: index.html · Working style: Pair · Git: local Git
 
 ## Idea and users
@@ -52,8 +52,8 @@ A single-file Student Billing System where an Admin/Bursar creates and manages s
 | F8 | Bill detail page with clear `Done` / `Pending Payment` status & receipt summary | Done | v1.0 |
 | F9 | Students directory (Admin) + bill count/balance per student | Done | v1.0 |
 | F10 | Built-in self-tests (`#/__tests`) for `SCHEMAS` & `SERVICE` | Done | v1.0 |
-| F11 | Printable receipt / PDF print styles | Backlog | — |
-| F12 | CSV export of bills & payments | Backlog | — |
+| F11 | Printable receipt / PDF print styles | Done | v1.2 |
+| F12 | CSV export of bills & payments | Done | v1.2 |
 | F13 | Partial / installment payments | Backlog | — |
 | F14 | Bulk fee assignment by program/class | Backlog | — |
 | F15 | Payment approval queue (Student submits reference → Admin verifies) | Backlog | — |
@@ -69,6 +69,7 @@ A single-file Student Billing System where an Admin/Bursar creates and manages s
 ## Versions
 | Version | Date | Changes |
 | ------- | ---- | ------- |
+| v1.2 | 2026-11-30 | F11 Print receipt styles + Print Receipt button on paid bills; F12 CSV export of all visible bills & payments |
 | v1.1 | 2026-11-29 | Renamed institution to University of Hargaisa and updated seeded students (Ali Rashid, Guuleed Maxamuud, Fahad Ali, Maxamed Mowleed, Khalid Sulub) |
 | v1.0 | 2026-11-29 | Initial brief and Version 1 scope |
 
