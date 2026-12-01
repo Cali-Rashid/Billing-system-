@@ -1,5 +1,5 @@
 # University of Hargaisa — Student Billing System
-- Version: v1.2 · Level: 1 Prototype · Updated: 2026-11-30
+- Version: v1.3 · Level: 1 Prototype · Updated: 2026-12-01
 - File: index.html · Working style: Pair · Git: local Git
 
 ## Idea and users
@@ -69,6 +69,7 @@ A single-file Student Billing System where an Admin/Bursar creates and manages s
 ## Versions
 | Version | Date | Changes |
 | ------- | ---- | ------- |
+| v1.3 | 2026-12-01 | Embedded uploaded logo image (`WhatsApp Image 2026-11-29 at 9.09.22 AM.jpeg`) in sidebar brand, favicon, and print receipt header |
 | v1.2 | 2026-11-30 | F11 Print receipt styles + Print Receipt button on paid bills; F12 CSV export of all visible bills & payments |
 | v1.1 | 2026-11-29 | Renamed institution to University of Hargaisa and updated seeded students (Ali Rashid, Guuleed Maxamuud, Fahad Ali, Maxamed Mowleed, Khalid Sulub) |
 | v1.0 | 2026-11-29 | Initial brief and Version 1 scope |
