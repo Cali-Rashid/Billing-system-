@@ -1,0 +1,62 @@
+/* THEME – white background, dark blue primary/surfaces, dark cyan highlighted text */
+:root {
+  --background: #ffffff;
+  --foreground: #0f2744;
+  --card: #ffffff;
+  --card-foreground: #0f2744;
+  --muted: #f4f7fb;
+  --muted-foreground: #475e7b;
+  --border: #d7e2ef;
+  --primary: #0f2744;
+  --primary-hover: #173963;
+  --primary-foreground: #ffffff;
+  --highlight: #0e7490;
+  --highlight-bg: #ecfeff;
+  --highlight-border: #a5f3fc;
+  --success: #047857;
+  --success-bg: #ecfdf5;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --destructive: #b91c1c;
+  --destructive-bg: #fef2f2;
+  --sidebar-bg: #0b1f38;
+  --sidebar-foreground: #e6eef8;
+  --sidebar-muted: #93abc7;
+  --sidebar-active: #133156;
+  --chart-1: #0f2744;
+  --chart-2: #0e7490;
+  --chart-3: #047857;
+  --chart-4: #d97706;
+  --chart-5: #b91c1c;
+}
+
+[data-theme="dark"] {
+  --background: #071426;
+  --foreground: #f1f5f9;
+  --card: #0d1f38;
+  --card-foreground: #f1f5f9;
+  --muted: #132947;
+  --muted-foreground: #9db2cc;
+  --border: #1e3a5f;
+  --primary: #1d4ed8;
+  --primary-hover: #2563eb;
+  --primary-foreground: #ffffff;
+  --highlight: #22d3ee;
+  --highlight-bg: rgba(14, 116, 144, 0.24);
+  --highlight-border: #0e7490;
+  --success: #34d399;
+  --success-bg: rgba(4, 120, 87, 0.2);
+  --warning: #fbbf24;
+  --warning-bg: rgba(180, 83, 9, 0.22);
+  --destructive: #f87171;
+  --destructive-bg: rgba(185, 28, 28, 0.22);
+  --sidebar-bg: #050f1e;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-muted: #8aa2c0;
+  --sidebar-active: #102746;
+  --chart-1: #60a5fa;
+  --chart-2: #22d3ee;
+  --chart-3: #34d399;
+  --chart-4: #fbbf24;
+  --chart-5: #f87171;
+}
