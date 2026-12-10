@@ -120,7 +120,7 @@ export function BillDetailPage({
               onClick={() => onOpenPay(bill)}
               className="px-3.5 py-2 rounded-lg bg-[var(--highlight)] hover:brightness-95 text-white text-[13px] font-semibold"
             >
-              {session.role === "student" ? "Submit Payment (Demo)" : "Record Payment"}
+              {session.role === "student" ? "Submit Payment" : "Record Payment"}
             </button>
           )}
           {(isPaid || approvedPayments.length > 0) && (
@@ -221,7 +221,7 @@ export function BillDetailPage({
             <h2 className="text-lg font-semibold m-0">Payment History &amp; Receipts</h2>
             {isPaid ? (
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--success)] bg-[var(--success-bg)] border border-emerald-700/25">
-                Done
+                Paid
               </span>
             ) : (
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--warning)] bg-[var(--warning-bg)] border border-amber-700/30">
@@ -280,8 +280,8 @@ export function BillDetailPage({
             </div>
           ) : (
             <EmptyState
-              title="Pending Payment"
-              message="No payment has been recorded for this bill yet. Once paid or submitted, receipts appear here."
+              title="No payments yet"
+              message="No payment has been recorded for this bill yet."
               action={
                 canPay && (
                   <button
@@ -289,7 +289,7 @@ export function BillDetailPage({
                     onClick={() => onOpenPay(bill)}
                     className="px-3.5 py-2 rounded-lg bg-[var(--highlight)] text-white text-[13px] font-semibold"
                   >
-                    {session.role === "student" ? "Submit Payment (Demo)" : "Record Payment"}
+                    {session.role === "student" ? "Submit Payment" : "Record Payment"}
                   </button>
                 )
               }

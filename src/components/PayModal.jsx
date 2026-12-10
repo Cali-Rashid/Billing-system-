@@ -58,7 +58,7 @@ export function PayModal({ bill, student, role, onConfirm, onClose }) {
           </div>
           {isStudent && (
             <div className="text-[11px] text-[var(--muted-foreground)] mt-1">
-              Submitted references go to the Bursar approval queue before marking the bill Paid.
+              Payment references are reviewed and verified by the Bursar office.
             </div>
           )}
         </div>
@@ -131,8 +131,8 @@ export function PayModal({ bill, student, role, onConfirm, onClose }) {
             {saving
               ? "Processing..."
               : isStudent
-              ? "Submit for Verification"
-              : "Confirm Payment"}
+              ? "Submit Payment"
+              : "Record Payment"}
           </button>
         </div>
       </form>

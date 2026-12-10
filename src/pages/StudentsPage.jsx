@@ -40,8 +40,7 @@ export function StudentsPage({ db, session, onNavigate, onOpenAddStudent, onImpe
         <div>
           <h1 className="text-2xl font-bold text-[var(--foreground)] m-0">Students Directory</h1>
           <p className="mt-1 mb-0 text-sm text-[var(--muted-foreground)]">
-            View student balances and switch to any student to preview their{" "}
-            <span className="text-[var(--highlight)] font-semibold">Done / Pending</span> view.
+            Manage enrolled students, fee balances, and payment progress.
           </p>
         </div>
         <button
@@ -122,8 +121,8 @@ export function StudentsPage({ db, session, onNavigate, onOpenAddStudent, onImpe
                 <tr className="bg-[var(--muted)] border-b border-[var(--border)]">
                   <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Student ID</th>
                   <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Name &amp; Program</th>
-                  <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Paid (Done)</th>
-                  <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Pending Payment</th>
+                  <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Collected</th>
+                  <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Outstanding</th>
                   <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">Collection</th>
                   <th className="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] text-right whitespace-nowrap">Actions</th>
                 </tr>

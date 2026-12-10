@@ -32,20 +32,12 @@ export function DashboardPage({
       <div className="flex flex-wrap items-start justify-between gap-3.5">
         <div>
           <h1 className="text-2xl font-bold text-[var(--foreground)] m-0">
-            {session.role === "student" ? "My Payment Overview" : "Billing Dashboard"}
+            {session.role === "student" ? "My Bills & Payments" : "Billing Dashboard"}
           </h1>
           <p className="mt-1 mb-0 text-sm text-[var(--muted-foreground)]">
-            {session.role === "student" ? (
-              <>
-                Track which of your bills are <mark>Done (Paid)</mark> and which are{" "}
-                <span className="text-[var(--highlight)] font-semibold">Pending Payment</span>.
-              </>
-            ) : (
-              <>
-                School-wide fee billing, collections, and{" "}
-                <span className="text-[var(--highlight)] font-semibold">pending student payments</span>.
-              </>
-            )}
+            {session.role === "student" && activeStudent
+              ? `${activeStudent.name} · ${activeStudent.studentCode} · ${activeStudent.program}`
+              : "Overview of tuition billing, collections, and outstanding student balances."}
           </p>
         </div>
 
@@ -74,39 +66,11 @@ export function DashboardPage({
               href="#/bills?status=pending_all"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--highlight)] hover:brightness-95 text-white text-[13px] font-semibold"
             >
-              View Pending Payments
+              View Pending Bills
             </a>
           )}
         </div>
       </div>
-
-      {session.role === "student" && activeStudent && (
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 rounded-[10px] border border-[var(--highlight-border)] bg-[var(--highlight-bg)]">
-          <div>
-            <div className="font-bold text-[15px]">
-              Signed in as <span className="text-[var(--highlight)]">{activeStudent.name}</span>{" "}
-              <span className="font-mono text-xs text-[var(--muted-foreground)]">({activeStudent.studentCode})</span>
-            </div>
-            <div className="text-xs text-[var(--muted-foreground)]">
-              {activeStudent.program} · Showing only your bills ({kpis.paidCount} Done, {kpis.pendingCount} Pending)
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href="#/bills?status=paid"
-              className="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--muted)] text-xs font-semibold text-[var(--foreground)]"
-            >
-              Done ({kpis.paidCount})
-            </a>
-            <a
-              href="#/bills?status=pending_all"
-              className="px-2.5 py-1.5 rounded-lg bg-[var(--highlight)] hover:brightness-95 text-white text-xs font-semibold"
-            >
-              Pending ({kpis.pendingCount})
-            </a>
-          </div>
-        </div>
-      )}
 
       {pendingApprovals.length > 0 && (
         <section className="rounded-[10px] border border-[var(--highlight-border)] bg-[var(--highlight-bg)] p-4 shadow-xs">
@@ -121,7 +85,7 @@ export function DashboardPage({
               href="#/bills"
               className="text-xs font-semibold text-[var(--highlight)] hover:underline"
             >
-              Manage in Bills &rarr;
+              View all in Bills &rarr;
             </a>
           </div>
           <div className="grid gap-2">
@@ -172,29 +136,29 @@ export function DashboardPage({
           meta={`${kpis.totalCount} total bills`}
         />
         <KpiCard
-          label="Total Paid (Done)"
+          label="Total Collected"
           value={formatMoney(kpis.totalPaidCents)}
           accent
           meta={
             <>
               <span className="text-[var(--highlight)] font-semibold">▲ {kpis.collectionRatePct}% collected</span>
-              <span>({kpis.paidCount} bills)</span>
+              <span>({kpis.paidCount} paid)</span>
             </>
           }
         />
         <KpiCard
-          label="Pending Payment"
+          label="Outstanding Balance"
           value={formatMoney(kpis.pendingCents)}
-          meta={`${kpis.pendingCount} awaiting payment`}
+          meta={`${kpis.pendingCount} unpaid bills`}
         />
         <KpiCard
-          label="Overdue Balance"
+          label="Overdue"
           value={formatMoney(kpis.overdueCents)}
           meta={
             kpis.overdueCount > 0 ? (
               <span className="text-[var(--destructive)] font-semibold">▼ {kpis.overdueCount} overdue</span>
             ) : (
-              "All current bills on track"
+              "No overdue bills"
             )
           }
         />
@@ -203,10 +167,8 @@ export function DashboardPage({
       <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-4">
         <section className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-[18px] shadow-xs min-w-0">
           <div className="flex items-center justify-between gap-2.5 mb-3.5">
-            <h2 className="text-lg font-semibold m-0">6-Month Billed vs. Paid</h2>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--highlight)] bg-[var(--highlight-bg)] border border-[var(--highlight-border)]">
-              Collection Trend
-            </span>
+            <h2 className="text-lg font-semibold m-0">6-Month Billed vs. Collected</h2>
+            <span className="text-xs text-[var(--muted-foreground)]">Monthly trend</span>
           </div>
           <div className="w-full overflow-hidden">
             <TrendChart buckets={trend} />
@@ -218,7 +180,7 @@ export function DashboardPage({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--chart-2)] inline-block" />
-              Paid (Done)
+              Collected
             </span>
           </div>
         </section>
@@ -247,7 +209,7 @@ export function DashboardPage({
         {recent.length === 0 ? (
           <EmptyState
             title="No bills yet"
-            message="Create a student bill to start tracking Done and Pending payments."
+            message="Create a student bill to begin tracking invoices and payments."
             action={
               can(session.role, "create_bill") && (
                 <button

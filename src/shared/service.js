@@ -22,10 +22,10 @@ export const SERVICE = {
   },
 
   statusMeta(status) {
-    if (status === "paid") return { label: "Done · Paid", short: "Paid", tone: "paid" };
-    if (status === "partial") return { label: "Partial Paid", short: "Partial", tone: "partial" };
-    if (status === "overdue") return { label: "Pending Payment (Overdue)", short: "Overdue", tone: "overdue" };
-    return { label: "Pending Payment", short: "Pending", tone: "pending" };
+    if (status === "paid") return { label: "Paid", short: "Paid", tone: "paid" };
+    if (status === "partial") return { label: "Partial", short: "Partial", tone: "partial" };
+    if (status === "overdue") return { label: "Overdue", short: "Overdue", tone: "overdue" };
+    return { label: "Pending", short: "Pending", tone: "pending" };
   },
 
   scopeBillsForSession(bills, session) {
@@ -143,9 +143,9 @@ export const SERVICE = {
 
   getStatusBreakdown(bills, todayIso = new Date().toISOString().slice(0, 10)) {
     const groups = {
-      paid: { key: "paid", label: "Done (Paid)", count: 0, amountCents: 0, color: "var(--chart-3)" },
-      partial: { key: "partial", label: "Partial Paid", count: 0, amountCents: 0, color: "var(--chart-2)" },
-      pending: { key: "pending", label: "Pending Payment", count: 0, amountCents: 0, color: "var(--chart-4)" },
+      paid: { key: "paid", label: "Paid", count: 0, amountCents: 0, color: "var(--chart-3)" },
+      partial: { key: "partial", label: "Partial", count: 0, amountCents: 0, color: "var(--chart-2)" },
+      pending: { key: "pending", label: "Pending", count: 0, amountCents: 0, color: "var(--chart-4)" },
       overdue: { key: "overdue", label: "Overdue", count: 0, amountCents: 0, color: "var(--chart-5)" }
     };
     for (const b of bills) {

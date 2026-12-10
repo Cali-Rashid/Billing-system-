@@ -20,9 +20,6 @@ export function parseHash(hash) {
   if (segments[0] === "settings") {
     return { name: "settings", path: "#/settings", params: {}, query };
   }
-  if (segments[0] === "__tests") {
-    return { name: "tests", path: "#/__tests", params: {}, query };
-  }
   return { name: "dashboard", path: "#/dashboard", params: {}, query };
 }
 

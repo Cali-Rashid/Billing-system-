@@ -24,15 +24,6 @@
     color: #ffffff;
   }
 
-  mark,
-  .highlight-mark {
-    color: var(--highlight);
-    background: var(--highlight-bg);
-    padding: 1px 6px;
-    border-radius: 5px;
-    font-weight: 600;
-  }
-
   :focus-visible {
     outline: 2px solid var(--highlight);
     outline-offset: 2px;

@@ -22,7 +22,7 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
       <div>
         <h1 className="text-2xl font-bold text-[var(--foreground)] m-0">Settings</h1>
         <p className="mt-1 mb-0 text-sm text-[var(--muted-foreground)]">
-          Manage appearance, prototype demo data, and school profile.
+          Manage institution profile, theme appearance, and local data.
         </p>
       </div>
 
@@ -41,13 +41,13 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
               />
               {!canEditSchool && (
                 <span className="text-xs text-[var(--muted-foreground)]">
-                  Switch to Admin / Bursar role to edit the institution name.
+                  Only Bursar / Admin accounts can edit the institution name.
                 </span>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold">Theme Mode</label>
+              <label className="text-xs font-semibold">Theme</label>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -58,7 +58,7 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
                       : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--muted)]"
                   }`}
                 >
-                  Light (White / Dark Blue / Dark Cyan)
+                  Light
                 </button>
                 <button
                   type="button"
@@ -69,7 +69,7 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
                       : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--muted)]"
                   }`}
                 >
-                  Dark Mode
+                  Dark
                 </button>
               </div>
             </div>
@@ -88,17 +88,12 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
         </section>
 
         <section className="rounded-[10px] border border-[var(--border)] bg-[var(--card)] p-[18px] shadow-xs">
-          <div className="flex items-center justify-between gap-2.5 mb-3">
-            <h2 className="text-lg font-semibold m-0">Prototype Storage</h2>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--highlight)] bg-[var(--highlight-bg)] border border-[var(--highlight-border)]">
-              {CONFIG.levelLabel}
-            </span>
-          </div>
+          <h2 className="text-lg font-semibold mt-0 mb-2.5">Data Management</h2>
           <p className="text-xs text-[var(--muted-foreground)] mt-0 mb-4">
-            Data is currently sample seed data stored in your browser&apos;s <span className="font-mono">localStorage</span>.
+            Billing records are saved locally in your browser.
             {canResetDemo
-              ? " Use Reset Demo Data anytime to restore the original sample students and bills."
-              : " Switch to Admin / Bursar role to reset demo data."}
+              ? " Resetting restores the default university roster and sample bills."
+              : " Contact the Bursar office to reset billing records."}
           </p>
           {canResetDemo && (
             <button
@@ -106,7 +101,7 @@ export function SettingsPage({ settings, session, isDark, onSaveSettings, onSetT
               onClick={onResetDemo}
               className="px-3.5 py-2 rounded-lg bg-[var(--destructive)] hover:brightness-95 text-white text-[13px] font-semibold"
             >
-              Reset Demo Data
+              Reset Sample Data
             </button>
           )}
         </section>

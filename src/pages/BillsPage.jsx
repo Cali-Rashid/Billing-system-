@@ -40,9 +40,9 @@ export function BillsPage({
 
   const tabs = [
     { id: "all", label: "All" },
-    { id: "paid", label: "Done (Paid)" },
+    { id: "paid", label: "Paid" },
     { id: "partial", label: "Partial" },
-    { id: "pending_all", label: "Pending Payment" },
+    { id: "pending_all", label: "Pending" },
     { id: "overdue", label: "Overdue" }
   ];
 
@@ -51,11 +51,10 @@ export function BillsPage({
       <div className="flex flex-wrap items-start justify-between gap-3.5">
         <div>
           <h1 className="text-2xl font-bold text-[var(--foreground)] m-0">
-            {session.role === "student" ? "My Bills & Payment Status" : "Bills & Payments"}
+            {session.role === "student" ? "My Bills & Payments" : "Bills & Payments"}
           </h1>
           <p className="mt-1 mb-0 text-sm text-[var(--muted-foreground)]">
-            Filter between <mark>Done (Paid)</mark>, partial installments, and{" "}
-            <span className="text-[var(--highlight)] font-semibold">Pending Payment</span> invoices.
+            Search, filter, and manage student invoices and installment payments.
           </p>
         </div>
 

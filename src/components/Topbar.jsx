@@ -12,8 +12,8 @@ export function Topbar({
   onToggleTheme,
   onOpenCommandPalette
 }) {
-  const roleTitle = session.role === "student" ? `Student: ${currentStudent?.name || ""}` : "Admin";
-  const roleShort = session.role === "student" ? currentStudent?.name || "Student" : "Admin";
+  const roleTitle = session.role === "student" ? `Student: ${currentStudent?.name || ""}` : "Bursar / Admin";
+  const roleShort = session.role === "student" ? currentStudent?.name || "Student" : "Bursar";
 
   return (
     <header className="sticky top-0 z-20 h-[60px] bg-[var(--background)] border-b border-[var(--border)] px-2.5 md:px-5 flex items-center justify-between gap-1.5 md:gap-3">
@@ -37,8 +37,8 @@ export function Topbar({
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          aria-label="Open quick command palette"
-          title="Quick Search & Commands (Ctrl+K)"
+          aria-label="Quick search"
+          title="Quick Search (Ctrl+K)"
           className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--highlight)] text-xs text-[var(--muted-foreground)] transition-colors"
         >
           <Icon name="search" className="w-3.5 h-3.5" />
@@ -48,12 +48,9 @@ export function Topbar({
           </kbd>
         </button>
 
-        <span className="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--highlight)] bg-[var(--highlight-bg)] border border-[var(--highlight-border)] whitespace-nowrap">
-          {CONFIG.levelLabel}
-        </span>
         <span
           title={roleTitle}
-          className="inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full text-[11px] md:text-xs font-semibold text-[var(--muted-foreground)] bg-[var(--muted)] border border-[var(--border)] whitespace-nowrap max-w-[84px] md:max-w-none overflow-hidden text-ellipsis"
+          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--muted-foreground)] bg-[var(--muted)] border border-[var(--border)] whitespace-nowrap max-w-[110px] md:max-w-none overflow-hidden text-ellipsis"
         >
           {roleShort}
         </span>

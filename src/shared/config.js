@@ -1,9 +1,6 @@
 export const CONFIG = {
   appName: "University of Hargaisa",
-  shortName: "UOH Billing",
-  version: "v2.0",
-  level: 1,
-  levelLabel: "Level 1 · Prototype",
+  shortName: "Student Billing",
   storagePrefix: "edubill:",
   schemaVersion: 3,
   currency: "USD",
@@ -14,14 +11,13 @@ export const CONFIG = {
   statuses: ["pending", "partial", "paid", "overdue"],
   paymentStatuses: ["approved", "pending_verification", "rejected"],
   roles: [
-    { id: "admin", label: "Admin / Bursar (Demo)" },
-    { id: "student", label: "Student (Demo)" }
+    { id: "admin", label: "Bursar / Admin" },
+    { id: "student", label: "Student Portal" }
   ],
   navItems: [
     { route: "#/dashboard", label: "Dashboard", roles: ["admin", "student"], icon: "home" },
     { route: "#/bills", label: "Bills & Payments", roles: ["admin", "student"], icon: "receipt" },
     { route: "#/students", label: "Students", roles: ["admin"], icon: "users" },
-    { route: "#/settings", label: "Settings", roles: ["admin", "student"], icon: "settings" },
-    { route: "#/__tests", label: "Self-Tests", roles: ["admin", "student"], icon: "check" }
+    { route: "#/settings", label: "Settings", roles: ["admin", "student"], icon: "settings" }
   ]
 };

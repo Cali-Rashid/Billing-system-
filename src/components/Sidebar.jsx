@@ -40,18 +40,13 @@ export function Sidebar({
             <div className="flex flex-col overflow-hidden">
               <span className="font-bold text-sm text-white truncate">{schoolName}</span>
               <span className="text-[11px] text-[#67e8f9] whitespace-nowrap">
-                {CONFIG.shortName} · {CONFIG.version}
+                {CONFIG.shortName}
               </span>
             </div>
           )}
         </div>
 
         <nav className="p-2.5 flex-1 overflow-y-auto flex flex-col gap-1">
-          {!collapsed && (
-            <div className="text-[11px] uppercase tracking-wider text-[var(--sidebar-muted)] px-2.5 pt-2 pb-1 font-semibold">
-              Workspace
-            </div>
-          )}
           {navItems.map((item) => {
             const active = currentPath === item.route;
             const showApprovalCount =
@@ -101,7 +96,7 @@ export function Sidebar({
                 htmlFor="role-switcher"
                 className="text-[11px] text-[#67e8f9] font-semibold uppercase tracking-wide"
               >
-                Demo Role Switcher
+                Account View
               </label>
               <select
                 id="role-switcher"
@@ -116,13 +111,13 @@ export function Sidebar({
                 ))}
               </select>
 
-              {session.role === "student" ? (
+              {session.role === "student" && (
                 <>
                   <label
                     htmlFor="student-switcher"
                     className="text-[11px] text-[#67e8f9] font-semibold uppercase tracking-wide mt-1"
                   >
-                    Viewing As Student
+                    Student
                   </label>
                   <select
                     id="student-switcher"
@@ -137,8 +132,6 @@ export function Sidebar({
                     ))}
                   </select>
                 </>
-              ) : (
-                <div className="text-[11px] text-[var(--sidebar-muted)]">Full Bursar permissions active</div>
               )}
             </div>
           </div>

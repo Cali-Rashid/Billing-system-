@@ -18,7 +18,6 @@ import { BillsPage } from "./pages/BillsPage.jsx";
 import { BillDetailPage } from "./pages/BillDetailPage.jsx";
 import { StudentsPage } from "./pages/StudentsPage.jsx";
 import { SettingsPage } from "./pages/SettingsPage.jsx";
-import { TestsPage } from "./pages/TestsPage.jsx";
 
 export function App() {
   const [db, setDb] = useState(null);
@@ -151,9 +150,9 @@ export function App() {
       return res;
     }
     if (res.data.payment.status === "pending_verification") {
-      pushToast(`Payment submitted for ${res.data.bill.billNumber} (awaiting Bursar approval).`, "info");
+      pushToast(`Payment submitted for ${res.data.bill.billNumber}.`, "info");
     } else if (res.data.bill.status === "paid") {
-      pushToast(`${res.data.bill.billNumber} marked Done (Paid)!`, "success");
+      pushToast(`${res.data.bill.billNumber} marked as Paid.`, "success");
     } else {
       pushToast(`Partial payment recorded on ${res.data.bill.billNumber}.`, "success");
     }
@@ -219,17 +218,17 @@ export function App() {
 
   const handleResetDemo = () => {
     if (!can(session.role, "reset_demo")) {
-      pushToast("Only Admin / Bursar can reset demo data.", "error");
+      pushToast("Only Bursar / Admin can reset data.", "error");
       return;
     }
     setConfirmModal({
-      title: "Reset Demo Data",
-      message: "Restore the original sample students, bills, and payments? Any edits you made will be replaced.",
-      confirmLabel: "Reset Demo Data",
+      title: "Reset Sample Data",
+      message: "Restore the default students, bills, and payment records? Any changes you made will be replaced.",
+      confirmLabel: "Reset Data",
       onConfirm: async () => {
         const res = await STORE.resetDemoData();
         if (res.ok) {
-          pushToast("Demo data restored.", "success");
+          pushToast("Sample data restored.", "success");
           await refreshDb();
         } else {
           pushToast(res.error, "error");
@@ -243,7 +242,7 @@ export function App() {
     if (role === "student" && route.name === "students") {
       navigate("#/dashboard");
     }
-    pushToast(`Switched role to ${role === "admin" ? "Admin / Bursar" : "Student"}.`, "info");
+    pushToast(`Switched to ${role === "admin" ? "Bursar / Admin" : "Student Portal"}.`, "info");
   };
 
   const handleImpersonateStudent = (studentId) => {
@@ -353,8 +352,6 @@ export function App() {
               onResetDemo={handleResetDemo}
             />
           )}
-
-          {route.name === "tests" && <TestsPage />}
         </main>
       </div>
 

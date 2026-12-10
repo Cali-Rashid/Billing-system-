@@ -48,7 +48,6 @@ export function CommandPalette({
         ? [{ id: "nav-students", group: "Navigation", label: "Go to Students Directory", hint: "#/students", run: () => onNavigate("#/students") }]
         : []),
       { id: "nav-settings", group: "Navigation", label: "Go to Settings", hint: "#/settings", run: () => onNavigate("#/settings") },
-      { id: "nav-tests", group: "Navigation", label: "Run Self-Tests", hint: "#/__tests", run: () => onNavigate("#/__tests") },
       ...(can(session.role, "create_bill")
         ? [{ id: "act-new-bill", group: "Actions", label: "Create New Student Bill", hint: "New Bill", run: () => onOpenNewBill() }]
         : []),
@@ -68,8 +67,8 @@ export function CommandPalette({
       {
         id: "act-role",
         group: "Actions",
-        label: session.role === "admin" ? "Switch Demo Role to Student" : "Switch Demo Role to Admin / Bursar",
-        hint: "Role",
+        label: session.role === "admin" ? "Switch to Student Portal View" : "Switch to Bursar / Admin View",
+        hint: "Account",
         run: () => onSwitchRole(session.role === "admin" ? "student" : "admin")
       }
     ];
@@ -202,7 +201,7 @@ export function CommandPalette({
 
         <div className="px-4 py-2 border-t border-[var(--border)] bg-[var(--muted)] flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
           <span>↑↓ Navigate · Enter Select</span>
-          <span>{CONFIG.shortName} Command Palette</span>
+          <span>{CONFIG.appName}</span>
         </div>
       </div>
     </div>
